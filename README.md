@@ -45,16 +45,16 @@ cd nids-project
 
 ### 2. Create Virtual Environment
 ```bash
-python -m venv venv
+python -m venv nids_env
 # Windows
-venv\Scripts\activate
+nids_env\Scripts\activate
 # Linux/Mac
-source venv/bin/activate
+source nids_env/bin/activate
 ```
 
 ### 3. Install Dependencies
 ```bash
-pip install -r requirements.txt
+pip install -r rqrmnts.txt
 ```
 
 ### 4. Configure Environment
