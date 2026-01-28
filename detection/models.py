@@ -31,6 +31,7 @@ class DetectionResult(models.Model):
     prediction = models.CharField(max_length=50) # e.g., 'Normal', 'DoS'
     confidence = models.FloatField()
     is_malicious = models.BooleanField(default=False)
+    model_used = models.CharField(max_length=100, null=True, blank=True) # New field to track the detecting model
 
     def __str__(self):
-        return f"{self.prediction} - {self.timestamp}"
+        return f"{self.prediction} ({self.model_used}) - {self.timestamp}"

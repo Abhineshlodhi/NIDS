@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
+{% load tz %}
 
 {% block content %}
+{% timezone "Asia/Kolkata" %}
 <h2 class="mb-4">Uploaded Traffic Files</h2>
 <div class="table-responsive">
     <table class="table table-hover bg-white rounded">
@@ -40,4 +42,5 @@
         </tbody>
     </table>
 </div>
+{% endtimezone %}
 {% endblock %}

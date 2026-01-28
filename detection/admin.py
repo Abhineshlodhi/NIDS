@@ -20,3 +20,21 @@ class MLModelMetadataAdmin(admin.ModelAdmin):
     list_display = ('model_name', 'version', 'accuracy', 'created_at', 'active')
     list_filter = ('active', 'model_name')
     list_editable = ('active',)
+    actions = ['retrain_model_action']
+
+    def retrain_model_action(self, request, queryset):
+        from ml_engine.trainer import retrain_model
+        # Use a sample dataset path for demonstration if none provided
+        sample_csv = r"D:\CDAC\project\new_v2\all_traffic.csv"
+        
+        for model_meta in queryset:
+            success, result = retrain_model(model_meta.model_name, sample_csv)
+            if success:
+                model_meta.accuracy = result['accuracy']
+                model_meta.version = f"v{float(model_meta.version[1:]) + 0.1:.1f}"
+                model_meta.save()
+                self.message_user(request, f"Expert System: {model_meta.model_name} retrained successfully. New Acc: {result['accuracy']}%")
+            else:
+                self.message_user(request, f"Error retraining {model_meta.model_name}: {result}", level='error')
+    
+    retrain_model_action.short_description = "Retrain selected models using all_traffic.csv"

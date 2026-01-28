@@ -46,30 +46,34 @@ def process_traffic_file(traffic_file):
     # Load CSV
     df = pd.read_csv(traffic_file.file.path)
     
-    # Predict
-    predictor = NIDSPredictor() # Defaults to DecisionTree
+    # Predict using the expert multi-model system
+    predictor = NIDSPredictor() 
     predictions = predictor.predict(df)
     
     # Save results
     results_to_create = []
-    for index, (label, conf) in enumerate(predictions):
-        # Extract basic info if available in DF, else None
-        src_ip = df.iloc[index].get('Source IP', None)
-        dst_ip = df.iloc[index].get('Destination IP', None)
-        proto = df.iloc[index].get('Protocol', None)
+    for index, (label, conf, model_used) in enumerate(predictions):
+        # Extract metadata from DF if available
+        src_ip = df.iloc[index].get('Source IP', 'N/A')
+        dst_ip = df.iloc[index].get('Destination IP', 'N/A')
+        proto = df.iloc[index].get('Protocol', 'N/A')
+        dst_port = df.iloc[index].get('Destination Port', 0)
         
         results_to_create.append(DetectionResult(
             traffic_file=traffic_file,
             source_ip=src_ip,
             destination_ip=dst_ip,
-            protocol=proto,
+            protocol=f"{proto}/{dst_port}",
             prediction=label,
             confidence=conf,
-            is_malicious=(label == 'ATTACK')
+            is_malicious=(label != 'BENIGN'),
+            model_used=model_used
         ))
     
-    # Bulk create for performance
-    DetectionResult.objects.bulk_create(results_to_create)
+    # Expert-level bulk processing with batching for high-throughput
+    batch_size = 5000
+    for i in range(0, len(results_to_create), batch_size):
+        DetectionResult.objects.bulk_create(results_to_create[i:i + batch_size])
     
     traffic_file.processed = True
     traffic_file.save()

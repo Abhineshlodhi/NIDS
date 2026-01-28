@@ -71,6 +71,13 @@ body {
     color: var(--accent-red);
 }
 
+.text-gradient {
+    background: linear-gradient(to right, #22d3ee, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
 .blink-red {
     animation: blink-animation 1.5s infinite;
 }
