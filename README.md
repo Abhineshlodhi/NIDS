@@ -1,65 +1,102 @@
-# 🛡️ AI-Powered Network Intrusion Detection System (NIDS)
+🛡️ Network Intrusion Detection System (NIDS)
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
-![Django](https://img.shields.io/badge/Django-4.2-green.svg)
-![Scikit-Learn](https://img.shields.io/badge/ML-Scikit--Learn-orange.svg)
-![License](https://img.shields.io/badge/license-DBDA-blue.svg)
+"Python" (https://img.shields.io/badge/Python-3.10+-blue.svg)
+"Django" (https://img.shields.io/badge/Django-4.2-green.svg)
+"Scikit-Learn" (https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange.svg)
+"Database" (https://img.shields.io/badge/Database-MySQL-blue.svg)
 
-## 📌 Overview
+📌 Overview
 
-The **AI-Powered NIDS** is a comprehensive security solution designed to detect and analyze network anomalies in real-time. Leveraging machine learning algorithms (Decision Tree, Random Forest, etc.) trained on the **CICIDS2017** dataset, this system provides accurate classification of network traffic as benign or malicious.
+The Network Intrusion Detection System (NIDS) is a web-based security application that uses Machine Learning to identify potentially malicious network traffic.
 
-It features a robust **Django** backend, a dynamic **Bootstrap 5** frontend, and a powerful **Dashboard** for visualization and reporting.
+The system captures network traffic, extracts relevant traffic features, and stores the collected data for further processing. The stored traffic data is then passed to a trained Machine Learning model, which classifies the traffic as benign or potentially malicious.
 
-## ✨ Key Features
+The prediction results are displayed through an interactive web dashboard, allowing users to monitor traffic classifications, review security alerts, and analyze network activity.
 
--   **🚀 Real-Time Detection**: Captures and analyzes live network packets using `Scapy` and ML models.
--   **📂 Offline Analysis**: Upload CSV traffic logs for bulk processing and threat detection.
--   **📊 Interactive Dashboard**: Visualizes attack trends, traffic distribution, and system health using `Chart.js`.
--   **🚨 Alert System**: Real-time logging of security alerts with severity levels and resolution tracking.
--   **📑 Automated Reporting**: Generates professional PDF reports of analysis results.
--   **🔐 Role-Based Access Control (RBAC)**: Secure authentication with distinct roles for Admins, Analysts, and Users.
--   **⚙️ Admin Panel**: Full control over users, models, and system logs via the customized Django Admin.
+The application is built using Python, Django, Scikit-learn, and MySQL, with Bootstrap and Chart.js for the frontend and data visualization.
 
-## 🛠️ Tech Stack
+✨ Key Features
 
--   **Backend**: Django 4.2, Python 3.10
--   **Database**: MySQL
--   **Machine Learning**: Scikit-learn, Pandas, NumPy, Joblib
--   **Frontend**: HTML5, CSS3, Bootstrap 5, Chart.js
--   **Network**: Scapy (Packet Sniffing)
--   **Reporting**: xhtml2pdf
+- 📡 Network Traffic Capture: Collects network traffic and extracts relevant packet and flow-level information.
+- 💾 Traffic Data Storage: Stores captured traffic records for further processing and analysis.
+- 🤖 Machine Learning-Based Detection: Uses trained Scikit-learn models to classify network traffic.
+- 📊 Interactive Dashboard: Displays prediction results, traffic distribution, and attack statistics using Chart.js.
+- 🚨 Security Alert Management: Records detected threats and provides alert management functionality.
+- 📑 Automated Reporting: Generates PDF reports containing analysis results.
+- 🔐 Role-Based Access Control: Provides secure authentication and role-based access for different users.
+- ⚙️ Admin Panel: Supports user and application management through Django Admin.
 
-## 🚀 Installation & Setup
+🔄 System Workflow
 
-### Prerequisites
--   Python 3.10+
--   MySQL Server
--   Npcap (for Windows packet capture)
+1. Traffic Capture: Network traffic is collected using the traffic capture component.
+2. Feature Extraction: Relevant network features are extracted from the captured traffic.
+3. Data Storage: Extracted traffic records are stored for processing.
+4. ML Prediction: The stored data is passed to a trained Machine Learning model.
+5. Traffic Classification: The model predicts whether the traffic is benign or malicious.
+6. Dashboard Visualization: Prediction results and traffic statistics are presented on the web dashboard.
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/yourusername/nids-project.git
-cd nids-project
-```
+🛠️ Technology Stack
 
-### 2. Create Virtual Environment
-```bash
+Category| Technologies
+Programming Language| Python
+Backend Framework| Django 4.2
+Machine Learning| Scikit-learn
+Data Processing| Pandas, NumPy
+Model Serialization| Joblib
+Database| MySQL
+Frontend| HTML5, CSS3, Bootstrap 5
+Data Visualization| Chart.js
+Network Processing| Scapy
+PDF Reporting| xhtml2pdf
+
+🧠 Machine Learning
+
+The system uses supervised Machine Learning models trained using the CICIDS2017 dataset.
+
+The trained model processes extracted network traffic features and predicts the traffic category.
+
+Machine Learning libraries used:
+
+- Scikit-learn
+- Pandas
+- NumPy
+- Joblib
+
+🚀 Installation & Setup
+
+Prerequisites
+
+- Python 3.10+
+- MySQL Server
+- Git
+
+1. Clone the Repository
+
+git clone https://github.com/Abhineshlodhi/NIDS.git
+cd NIDS
+
+2. Create a Virtual Environment
+
 python -m venv nids_env
-# Windows
+
+Activate the environment:
+
+Windows
+
 nids_env\Scripts\activate
-# Linux/Mac
+
+Linux / macOS
+
 source nids_env/bin/activate
-```
 
-### 3. Install Dependencies
-```bash
+3. Install Dependencies
+
 pip install -r rqrmnts.txt
-```
 
-### 4. Configure Environment
-Create a `.env` file in `nids_backend/` with your database credentials:
-```env
+4. Configure Environment Variables
+
+Create a ".env" file inside the "nids_backend/" directory.
+
 DEBUG=True
 SECRET_KEY=your-secret-key
 DATABASE_NAME=nids_db
@@ -67,59 +104,50 @@ DATABASE_USER=root
 DATABASE_PASSWORD=your_password
 DATABASE_HOST=localhost
 DATABASE_PORT=3306
-```
 
-### 5. Database Setup
-```bash
-# Create database in MySQL first
+5. Database Setup
+
+Create the MySQL database and run migrations:
+
 python manage.py makemigrations
 python manage.py migrate
-```
 
-### 6. Register ML Models
-```bash
+6. Register Machine Learning Models
+
 python manage.py register_models
-```
 
-### 7. Create Superuser
-```bash
+7. Create Superuser
+
 python manage.py createsuperuser
-```
 
-## 🖥️ Usage
+8. Run the Application
 
-### Running the Web Server
-```bash
 python manage.py runserver
-```
-Access the application at `http://127.0.0.1:8000/`.
 
-### Running the Real-Time Sniffer
-**Note**: Must be run with Administrator privileges.
-```bash
-python manage.py start_sniffer
-```
+Open the application in your browser:
 
-## 📂 Project Structure
+http://127.0.0.1:8000/
 
-```
-nids_project/
-├── alerts/             # Alert management app
-├── authentication/     # User auth & RBAC
-├── dashboard/          # Analytics dashboard
-├── detection/          # Core detection logic & views
-├── ml_engine/          # ML model handling & feature extraction
-├── models/             # Trained .pkl model files
-├── nids_backend/       # Project settings
-├── reports/            # PDF generation
-├── templates/          # HTML templates
-└── manage.py           # Django CLI utility
-```
+📂 Project Structure
 
-## 🤝 Contributing
+NIDS/
+├── adminpanel/          # Administration functionality
+├── alerts/              # Security alert management
+├── authentication/      # User authentication and RBAC
+├── dashboard/           # Dashboard and visualizations
+├── detection/           # Traffic detection and processing
+├── ml_engine/           # ML models and prediction logic
+├── nids_backend/        # Django project settings
+├── reports/             # PDF report generation
+├── templates/           # HTML templates
+├── manage.py            # Django management utility
+└── README.md            # Project documentation
 
-Contributions are welcome! Please fork the repository and submit a pull request.
+🎯 Project Objective
 
-## 📄 License
+The objective of this project is to develop a Machine Learning-based network intrusion detection application that processes captured network traffic, identifies potentially malicious activities, and presents prediction results through a centralized web dashboard.
 
-This project is licensed under the DBDA License.
+🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome. Feel free to fork the repository and submit a pull request.
+
